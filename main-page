@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Newton School | Data Analytics Interview Q&A Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Newton School Internal Portal – 50+ Data Analytics Interview Questions with detailed case-study style answers for Excel, SQL, Python and Power BI." />
+  <link rel="icon" href="/logo.png" />
+
+  <style>
+    body { margin: 0; font-family: Inter, Arial, sans-serif; background: #f5f9ff; color: #0f172a; }
+    header { background: #ffffff; padding: 16px 60px; border-bottom: 1px solid #dbeafe; display: flex; align-items: center; justify-content: space-between; }
+    header img { height: 40px; }
+
+    .hero { padding: 60px; background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #fff; }
+    .hero h1 { font-size: 40px; margin-bottom: 12px; }
+    .hero p { opacity: 0.95; font-size: 18px; max-width: 900px; }
+
+    .controls { padding: 20px 60px; background: #eff6ff; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .controls input, .controls select { padding: 10px 14px; border-radius: 8px; border: 1px solid #bfdbfe; font-size: 14px; }
+
+    .tabs { display: flex; gap: 16px; padding: 20px 60px; background: #fff; border-bottom: 1px solid #dbeafe; }
+    .tab { padding: 10px 18px; border-radius: 20px; background: #e0ecff; font-weight: 600; cursor: pointer; color: #1d4ed8; }
+    .tab.active { background: #1d4ed8; color: #fff; }
+
+    .section { padding: 40px 60px; }
+    .skill-title { font-size: 28px; margin-bottom: 24px; color: #1d4ed8; }
+
+    .qa-card { background: #fff; padding: 22px; border-radius: 14px; margin-bottom: 20px; box-shadow: 0 4px 14px rgba(29,78,216,0.08); cursor: pointer; border-left: 4px solid #3b82f6; }
+    .qa-card h4 { margin: 0 0 10px; font-size: 18px; }
+    .qa-card p { display: none; color: #334155; margin: 0; line-height: 1.6; font-size: 15px; }
+    .qa-card.active p { display: block; }
+
+    .level { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 20px; display: inline-block; margin-bottom: 10px; }
+    .easy { background: #dbeafe; color: #1d4ed8; }
+    .medium { background: #bfdbfe; color: #1e40af; }
+    .hard { background: #93c5fd; color: #1e3a8a; }
+
+    .cta { background: #0f172a; color: #fff; padding: 60px; text-align: center; }
+    .btn-primary { background: #2563eb; color: #fff; padding: 14px 26px; border-radius: 8px; text-decoration: none; font-weight: 600; margin-right: 10px; display: inline-block; }
+    .btn-secondary { border: 1px solid #2563eb; color: #2563eb; padding: 14px 26px; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-block; background:#fff; }
+
+    footer { background: #020617; color: #cbd5f5; padding: 16px; text-align: center; font-size: 13px; }
+  </style>
+
+  <script>
+    function toggleQA(card) { card.classList.toggle("active"); }
+
+    function showSkill(skill, el) {
+      document.querySelectorAll(".skill-section").forEach(s => s.style.display = "none");
+      document.getElementById(skill).style.display = "block";
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    function filterQuestions() {
+      const query = document.getElementById("search").value.toLowerCase();
+      const level = document.getElementById("levelFilter").value;
+
+      document.querySelectorAll('.qa-card').forEach(card => {
+        const text = card.innerText.toLowerCase();
+        const cardLevel = card.getAttribute('data-level');
+
+        const matchText = text.includes(query);
+        const matchLevel = level === 'all' || cardLevel === level;
+
+        card.style.display = matchText && matchLevel ? 'block' : 'none';
+      });
+    }
+  </script>
+</head>
+
+<body>
+
+<header>
+  <img src="logo.png" alt="Newton School Logo" />
+  <strong>Newton School | Internal Analytics Portal</strong>
+</header>
+
+<section class="hero">
+  <h1>Data Analytics Interview Q&A Repository</h1>
+  <p>Newton School’s internal repository of 50+ detailed, case-study style interview questions from Google, Microsoft, Amazon and top product companies. These scenarios test real-world problem solving across Excel, SQL, Python, and Power BI.</p>
+</section>
+
+<div class="controls">
+  <input id="search" type="text" placeholder="Search questions, tools, scenarios..." onkeyup="filterQuestions()" />
+  <select id="levelFilter" onchange="filterQuestions()">
+    <option value="all">All Levels</option>
+    <option value="easy">Easy</option>
+    <option value="medium">Medium</option>
+    <option value="hard">Hard</option>
+  </select>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="showSkill('excel', this)">Excel</div>
+  <div class="tab" onclick="showSkill('sql', this)">SQL</div>
+  <div class="tab" onclick="showSkill('python', this)">Python</div>
+  <div class="tab" onclick="showSkill('powerbi', this)">Power BI</div>
+</div>
+
+<!-- ================= EXCEL (13 QUESTIONS) ================= -->
+<div class="section skill-section" id="excel">
+  <h2 class="skill-title">Excel – Case Study Questions (13)</h2>
+
+  <div class="qa-card" data-level="easy" onclick="toggleQA(this)">
+    <span class="level easy">Easy</span>
+    <h4>Case: Monthly Sales Summary</h4>
+    <p>You are given raw daily sales data for a retail store. The manager wants a monthly summary with total revenue and average order value.
+    <br><br><strong>Approach:</strong> Use Pivot Tables to group by month, SUM for revenue, and AVERAGE for order value. Add a chart for trends.
+    <br><br><strong>Outcome:</strong> A clean monthly performance report for management.</p>
+  </div>
+
+  <div class="qa-card" data-level="easy" onclick="toggleQA(this)">
+    <span class="level easy">Easy</span>
+    <h4>Case: Duplicate Customer Records</h4>
+    <p>The CRM export contains duplicate customers.
+    <br><br><strong>Steps:</strong> Use Remove Duplicates on email/phone columns and validate using COUNTIF.
+    <br><br><strong>Result:</strong> Clean customer master list.</p>
+  </div>
+
+  <div class="qa-card" data-level="medium" onclick="toggleQA(this)">
+    <span class="level medium">Medium</span>
+    <h4>Case: Sales vs Target Analysis</h4>
+    <p>You have region-wise sales and targets.
+    <br><br><strong>Approach:</strong> Create calculated fields for achievement %, apply conditional formatting, and highlight underperformers.
+    <br><br><strong>Insight:</strong> Identifies weak regions and seasonal trends.</p>
+  </div>
+
+  <div class="qa-card" data-level="medium" onclick="toggleQA(this)">
+    <span class="level medium">Medium</span>
+    <h4>Case: Product Profitability</h4>
+    <p>Each product has revenue and cost.
+    <br><br><strong>Steps:</strong> Add Profit = Revenue – Cost, use Pivot Tables to rank products.
+    <br><br><strong>Outcome:</strong> Focus on high-margin products.</p>
+  </div>
+
+  <div class="qa-card" data-level="medium" onclick="toggleQA(this)">
+    <span class="level medium">Medium</span>
+    <h4>Case: Attendance Tracker</h4>
+    <p>You track daily attendance.
+    <br><br><strong>Solution:</strong> Use COUNTIFS to calculate present %, conditional formatting for low attendance.
+    <br><br><strong>Result:</strong> Easy monitoring of attendance patterns.</p>
+  </div>
+
+  <div class="qa-card" data-level="hard" onclick="toggleQA(this)">
+    <span class="level hard">Hard</span>
+    <h4>Case: Cleaning a Messy Dataset</h4>
+    <p>Dataset has inconsistent dates, missing values, and duplicates.
+    <br><br><strong>Steps:</strong> Power Query for transformations, remove duplicates, standardize formats.
+    <br><br><strong>Result:</strong> Reliable dataset for analysis.</p>
+  </div>
+
+  <div class="qa-card" data-level="hard" onclick="toggleQA(this)">
+    <span class="level hard">Hard</span>
+    <h4>Case: Large File Optimization</h4>
+    <p>Excel file is slow with 500k+ rows.
+    <br><br><strong>Approach:</strong> Use Power Pivot, reduce volatile formulas, convert ranges to tables.
+    <br><br><strong>Outcome:</strong> Faster performance.</p>
+  </div>
+
+  <div class="qa-card" data-level="hard" onclick="toggleQA(this)">
+    <span class="level hard">Hard</span>
+    <h4>Case: Dynamic Dashboards</h4>
+    <p>Management wants an interactive dashboard.
+    <br><br><strong>Steps:</strong> Use slicers, Pivot Charts, and dynamic named ranges.
+    <br><br><strong>Impact:</strong> Real-time insights.</p>
+  </div>
+
+  <div class="qa-card" data-level="medium" onclick="toggleQA(this)">
+    <span class="level medium">Medium</span>
+    <h4>Case: Budget vs Actual</h4>
+    <p>Compare planned vs actual expenses.
+    <br><br><strong>Method:</strong> Use variance formulas and bar charts.
+    <br><br><strong>Insight:</strong> Identifies overspending areas.</p>
+  </div>
+
+  <div class="qa-card" data-level="easy" onclick="toggleQA(this)">
+    <span class="level easy">Easy</span>
+    <h4>Case: Simple Forecasting</h4>
+    <p>Predict next month’s sales.
+    <br><br><strong>Tool:</strong> Use FORECAST or trendlines.
+    <br><br><strong>Result:</strong> Quick projections.</p>
+  </div>
+
+  <div class="qa-card" data-level="medium" onclick="toggleQA(this)">
+    <span class="level medium">Medium</span>
+    <h4>Case: Customer Segmentation</h4>
+    <p>Segment customers by spend.
+    <br><br><strong>Steps:</strong> Use IF formulas and Pivot Tables.
+    <br><br><strong>Outcome:</strong> Targeted campaigns.</p>
+  </div>
+
+  <div class="qa-card" data-level="hard" onclick="toggleQA(this)">
+    <span class="level hard">Hard</span>
+    <h4>Case: Error Detection</h4>
+    <p>Find formula errors in a complex sheet.
+    <br><br><strong>Approach:</strong> Use Trace Precedents, IFERROR.
+    <br><br><strong>Result:</strong> Reliable calculations.</p>
+  </div>
+</div>
+
+<!-- ================= SQL (13 QUESTIONS) ================= -->
+<div class="section skill-section" id="sql" style="display:none;">
+  <h2 class="skill-title">SQL – Case Study Questions (13)</h2>
+
+  <div class="qa-card" data-level="easy" onclick="toggleQA(this)">
+    <span class="level easy">Easy</span>
+    <h4>Case: Fetch All Orders</h4>
+    <p>Retrieve all orders from the orders table.
+    <br><br><strong>Query:</strong> SELECT * FROM orders;
+    <br><br><strong>Use:</strong> Basic data exploration.</p>
+  </div>
+
+  <div class="qa-card" data-level="easy" onclick="toggleQA(this)">
+    <span class="level easy">Easy</span>
+    <h4>Case: Unique Customers</h4>
+    <p>Count distinct customers.
+    <br><br><strong>Query:</strong> SELECT COUNT(DISTINCT customer_id) FROM orders;
+    <br><br><strong>Insight:</strong> Customer base size.</p>
+  </div>
+
+  <div class="qa-card" data-level="medium" onclick="toggleQA(this)">
+    <span class="level medium">Medium</span>
+    <h4>Case: User Retention</h4>
+    <p>Calculate 30-day retention using signup and activity dates.
+    <br><br><strong>Logic:</strong> DATE_DIFF + cohort grouping.
+    <br><br><strong>Outcome:</strong> Measures engagement.</p>
+  </div>
+
+  <div class="qa-card" data-level="medium" onclick="toggleQA(this)">
+    <span class="level medium">Medium</span>
+    <h4>Case: Sales by Category</h4>
+    <p>Find revenue per category.
+    <br><br><strong>Query:</strong> GROUP BY category.
+    <br><br><strong>Use:</strong> Business insights.</p>
+  </div>
+
+  <div class="qa-card" data-level="medium" onclick="toggleQA(this)">
+    <span class="level medium">Medium</span>
+    <h4>Case: Top 5 Products</h4>
+    <p>Rank products by revenue.
+    <br><br><strong>Tool:</strong> ORDER BY + LIMIT.
+    <br><br><strong>Result:</strong> Bestseller list.</p>
+  </div>
+
+  <div class="qa-card" data-level="hard" onclick="toggleQA(this)">
+    <span class="level hard">Hard</span>
+    <h4>Case: Revenue Funnel</h4>
+    <p>Analyze visits → signups → purchases.
+    <br><br><strong>Steps:</strong> JOIN tables, COUNT DISTINCT, calculate conversion %.
+    <br><br><strong>Outcome:</strong> Funnel optimization.</p>
+  </div>
+
+  <div class="qa-card" data-level="hard" onclick="toggleQA(this)">
+    <span class="level hard">Hard</span>
+    <h4>Case: Window Functions</h4>
+    <p>Rank employees by salary in each department.
+    <br><br><strong>Tool:</strong> DENSE_RANK() OVER(PARTITION BY dept).
+    <br><br><strong>Use:</strong> Advanced analytics.</p>
+  </div>
+
+  <div class="qa-card" data-level="hard" onclick="toggleQA(this)">
+    <span class="level hard">Hard</span>
+    <h4>Case: Session Analysis</h4>
+    <p>Calculate average session time.
+    <br><br><strong>Logic:</strong> Use LEAD/LAG with timestamps.
+    <br><br><strong>Insight:</strong> User behavior.</p>
+  </div>
+
+  <div class="qa-card" data-level="medium" onclick="toggleQA(this)">
+    <span class="level medium">Medium</span>
+    <h4>Case: Repeat Customers</h4>
+    <p>Find customers with 3+ purchases.
+    <br><br><strong>Query:</strong> GROUP BY + HAVING.
+    <br><br><strong>Outcome:</strong> Loyalty tracking.</p>
+  </div>
+
+  <div class="qa-card" data-level="easy" onclick="toggleQA(this)">
+    <span class="level easy">Easy</span>
+    <h4>Case: Recent Orders</h4>
+    <p>Fetch last 7 days orders.
+    <br><br><strong>Query:</strong> WHERE order_date >= CURRENT_DATE - 7.
+    <br><br><strong>Use:</strong> Monitoring.</p>
+  </div>
+
+  <div class="qa-card" data-level="hard" onclick="toggleQA(this)">
+    <span class="level hard">Hard</span>
+    <h4>Case: Data Deduplication</h4>
+    <p>Remove duplicate rows.
+    <br><br><strong>Tool:</strong> ROW_NUMBER() with CTE.
+    <br><br><strong>Result:</strong> Clean tables.</p>
+  </div>
+</div>
+
+<!-- ================= PYTHON (12 QUESTIONS) ================= -->
+<div class="section skill-section" id="python" style="display:none;">
+  <h2 class="skill-title">Python – Case Study Questions (12)</h2>
+
+  <div class="qa-card" data-level="easy" onclick="toggleQA(this)">
+    <span class="level easy">Easy</span>
+    <h4>Case: Load CSV Data</h4>
+    <p>Read a CSV file using Pandas.
+    <br><br><strong>Code:</strong> pd.read_csv().
+    <br><br><strong>Use:</strong> Data ingestion.</p>
+  </div>
+
+  <div class="qa-card" data-level="easy" onclick="toggleQA(this)">
+    <span class="level easy">Easy</span>
+    <h4>Case: Summary Stats</h4>
+    <p>Generate descriptive statistics.
+    <br><br><strong>Tool:</strong> df.describe().
+    <br><br><strong>Insight:</strong> Quick overview.</p>
+  </div>
+
+  <div class="qa-card" data-level="medium" onclick="toggleQA(this)">
+    <span class="level medium">Medium</span>
+    <h4>Case: Customer Segmentation</h4>
+    <p>Group users by spending behavior.
+    <br><br><strong>Steps:</strong> Pandas aggregation + clustering.
+    <br><br><strong>Outcome:</strong> Targeted marketing.</p>
+  </div>
+
+  <div class="qa-card" data-level="medium" onclick="toggleQA(this)">
+    <span class="level medium">Medium</span>
+    <h4>Case: Time Series Trend</h4>
+    <p>Analyze monthly trends.
+    <br><br><strong>Tool:</strong> resample() + plots.
+    <br><br><strong>Insight:</strong> Seasonality.</p>
+  </div>
+
+  <div class="qa-card" data-level="hard" onclick="toggleQA(this)">
+    <span class="level hard">Hard</span>
+    <h4>Case: Fraud Detection</h4>
+    <p>Detect suspicious transactions.
+    <br><br><strong>Approach:</strong> ML classification model.
+    <br><br><strong>Goal:</strong> Reduce losses.</p>
+  </div>
+
+  <div class="qa-card" data-level="hard" onclick="toggleQA(this)">
+    <span class="level hard">Hard</span>
+    <h4>Case: Recommendation System</h4>
+    <p>Suggest products based on history.
+    <br><br><strong>Method:</strong> Collaborative filtering.
+    <br><br><strong>Impact:</strong> Higher conversions.</p>
+  </div>
+
+  <div class="qa-card" data-level="medium" onclick="toggleQA(this)">
+    <span class="level medium">Medium</span>
+    <h4>Case: Data Cleaning</h4>
+    <p>Handle missing and inconsistent values.
+    <br><br><strong>Tool:</strong> fillna(), astype().
+    <br><br><strong>Result:</strong> Clean dataset.</p>
+  </div>
+
+  <div class="qa-card" data-level="easy" onclick="toggleQA(this)">
+    <span class="level easy">Easy</span>
+    <h4>Case: Simple Visualization</h4>
+    <p>Plot sales data.
+    <br><br><strong>Tool:</strong> Matplotlib/Seaborn.
+    <br><br><strong>Use:</strong> Storytelling.</p>
+  </div>
+
+  <div class="qa-card" data-level="hard" onclick="toggleQA(this)">
+    <span class="level hard">Hard</span>
+    <h4>Case: Big Data Handling</h4>
+    <p>Process 10M+ rows.
+    <br><br><strong>Solution:</strong> Chunking or Dask.
+    <br><br><strong>Outcome:</strong> Scalable analysis.</p>
+  </div>
+
+  <div class="qa-card" data-level="medium" onclick="toggleQA(this)">
+    <span class="level medium">Medium</span>
+    <h4>Case: API Data Pull</h4>
+    <p>Fetch live data from API.
+    <br><br><strong>Tool:</strong> requests + json.
+    <br><br><strong>Use:</strong> Real-time analysis.</p>
+  </div>
+</div>
+
+<!-- ================= POWER BI (12 QUESTIONS) ================= -->
+<div class="section skill-section" id="powerbi" style="display:none;">
+  <h2 class="skill-title">Power BI – Case Study Questions (12)</h2>
+
+  <div class="qa-card" data-level="easy" onclick="toggleQA(this)">
+    <span class="level easy">Easy</span>
+    <h4>Case: Basic Sales Dashboard</h4>
+    <p>Create a simple sales dashboard.
+    <br><br><strong>Steps:</strong> Import data, add visuals.
+    <br><br><strong>Outcome:</strong> Quick insights.</p>
+  </div>
+
+  <div class="qa-card" data-level="easy" onclick="toggleQA(this)">
+    <span class="level easy">Easy</span>
+    <h4>Case: KPI Cards</h4>
+    <p>Show revenue, profit, growth.
+    <br><br><strong>Tool:</strong> Card visuals.
+    <br><br><strong>Use:</strong> Executive view.</p>
+  </div>
+
+  <div class="qa-card" data-level="medium" onclick="toggleQA(this)">
+    <span class="level medium">Medium</span>
+    <h4>Case: Interactive Dashboard</h4>
+    <p>Add slicers and drill-through.
+    <br><br><strong>Result:</strong> Better exploration.</p>
+  </div>
+
+  <div class="qa-card" data-level="medium" onclick="toggleQA(this)">
+    <span class="level medium">Medium</span>
+    <h4>Case: Power Query Cleaning</h4>
+    <p>Transform raw data.
+    <br><br><strong>Steps:</strong> Remove nulls, split columns.
+    <br><br><strong>Outcome:</strong> Clean model.</p>
+  </div>
+
+  <div class="qa-card" data-level="hard" onclick="toggleQA(this)">
+    <span class="level hard">Hard</span>
+    <h4>Case: DAX Measures</h4>
+    <p>Create YoY growth measure.
+    <br><br><strong>Tool:</strong> CALCULATE + SAMEPERIODLASTYEAR.
+    <br><br><strong>Use:</strong> Trend analysis.</p>
+  </div>
+
+  <div class="qa-card" data-level="hard" onclick="toggleQA(this)">
+    <span class="level hard">Hard</span>
+    <h4>Case: Row-Level Security</h4>
+    <p>Restrict data by region.
+    <br><br><strong>Steps:</strong> Define roles + filters.
+    <br><br><strong>Result:</strong> Secure access.</p>
+  </div>
+
+  <div class="qa-card" data-level="medium" onclick="toggleQA(this)">
+    <span class="level medium">Medium</span>
+    <h4>Case: Data Model Optimization</h4>
+    <p>Reduce model size.
+    <br><br><strong>Method:</strong> Star schema.
+    <br><br><strong>Impact:</strong> Faster reports.</p>
+  </div>
+
+  <div class="qa-card" data-level="easy" onclick="toggleQA(this)">
+    <span class="level easy">Easy</span>
+    <h4>Case: Simple Bar Chart</h4>
+    <p>Visualize category sales.
+    <br><br><strong>Tool:</strong> Bar visual.
+    <br><br><strong>Use:</strong> Comparison.</p>
+  </div>
+
+  <div class="qa-card" data-level="hard" onclick="toggleQA(this)">
+    <span class="level hard">Hard</span>
+    <h4>Case: Performance Tuning</h4>
+    <p>Report is slow.
+    <br><br><strong>Solution:</strong> Optimize DAX + reduce visuals.
+    <br><br><strong>Outcome:</strong> Faster load.</p>
+  </div>
+
+  <div class="qa-card" data-level="medium" onclick="toggleQA(this)">
+    <span class="level medium">Medium</span>
+    <h4>Case: Forecasting</h4>
+    <p>Predict future sales.
+    <br><br><strong>Tool:</strong> Analytics pane.
+    <br><br><strong>Use:</strong> Planning.</p>
+  </div>
+</div>
+
+<section class="cta">
+  <h2>Newton School Career Support</h2>
+  <p>Need personalized guidance? Connect with Newton School counsellors or explore free analytics resources.</p>
+  <a href="#" class="btn-primary">Talk to Counsellor</a>
+  <a href="#" class="btn-secondary">Explore Free Resources</a>
+</section>
+
+<footer>
+  © 2026 Newton School | Internal Analytics Portal
+</footer>
+
+</body>
+</html>
